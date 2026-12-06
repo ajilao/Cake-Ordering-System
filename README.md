@@ -16,11 +16,31 @@ This project combines frontend development with cloud-based backend technologies
 
 ## 🎥 Project Demo
 
-Watch a short demonstration of the Cake Ordering System:
+See the Cake Ordering System in action:
 
-[▶️ Watch the Project Demo](https://youtube.com/shorts/P749c7vIb6s?feature=share)
+<p align="center">
+  <a href="https://youtube.com/shorts/P749c7vIb6s?feature=share">
+    <strong>▶️ Watch the Project Demo</strong>
+  </a>
+</p>
 
-The demo shows the order submission and order-status lookup workflows. The video is unlisted and can be viewed by anyone with the link.
+The short video demonstrates the customer order process and order-status lookup. The video is unlisted, so anyone with the link can view it.
+
+### Order Confirmation
+
+After submitting an order, the customer receives an on-screen confirmation.
+
+<p align="center">
+  <img src="images/Screenshot%202026-12-06%20152136.png" alt="Cake order confirmation screen" width="700">
+</p>
+
+### Order Status
+
+Customers can also look up the status of an existing order.
+
+<p align="center">
+  <img src="images/Screenshot%202026-12-06%20152151.png" alt="Cake order status lookup screen" width="700">
+</p>
 
 ## 🛠️ Technologies Used
 
