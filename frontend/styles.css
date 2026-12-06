@@ -1,0 +1,479 @@
+/* Custom Cake Order — styles.css
+   Palette: raspberry frosting, plum ink, pistachio accents, blush paper.
+   Fonts load from Google Fonts; Georgia / system fonts are the fallback. */
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap");
+
+:root {
+  --berry: #b0305c;
+  --berry-dark: #8f2349;
+  --plum: #2e1a2f;
+  --plum-soft: #6b5468;
+  --blush: #fbf5f7;
+  --paper: #ffffff;
+  --pistachio: #e4eedc;
+  --pistachio-dark: #3f5d37;
+  --line: #e3d3da;
+  --error: #b3261e;
+  --error-bg: #fdecea;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--blush);
+  color: var(--plum);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* ---------- Header: the frosting edge is the one memorable thing ---------- */
+
+header {
+  position: relative;
+  margin-bottom: 2.5rem;
+  padding: 3.5rem 1.5rem 3rem;
+  background: var(--berry);
+  color: #fff;
+  text-align: center;
+}
+
+/* Scalloped icing drip along the bottom of the header */
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 14px;
+  background: radial-gradient(circle at 50% 0, var(--berry) 11px, transparent 11.5px) repeat-x;
+  background-size: 26px 14px;
+}
+
+header h1 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+header p {
+  margin: 0;
+  font-size: 1.125rem;
+  color: #fbe3ec;
+}
+
+/* ---------- Layout ---------- */
+
+main {
+  width: min(100% - 2rem, 42rem);
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+section + section {
+  margin-top: 1.75rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+/* Intro note: a soft pistachio panel */
+main > section:first-child {
+  padding: 1.25rem 1.5rem;
+  background: var(--pistachio);
+  border-radius: 14px;
+  color: #26361f;
+}
+
+main > section:first-child h2 {
+  color: var(--pistachio-dark);
+}
+
+/* Form section sits on a white "cake box" card */
+main > section:last-child {
+  padding: 1.75rem 1.5rem 2rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px -18px rgba(46, 26, 47, 0.35);
+}
+
+/* ---------- Form ---------- */
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+/* The form has three fieldsets (Contact, Pickup Slot, Cake Information),
+   so each one gets space above it and its legend acts as a section heading */
+fieldset {
+  margin-top: 3rem;
+}
+
+fieldset:first-of-type {
+  margin-top: 1.25rem;
+}
+
+legend {
+  display: block;
+  width: 100%;
+  padding: 0 0 0.5rem;
+  border-bottom: 1.5px dashed var(--line);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--berry);
+}
+
+/* The markup uses <br><br> for spacing; margins handle it instead */
+form br,
+fieldset br {
+  display: none;
+}
+
+label {
+  display: block;
+  margin: 1.25rem 0 0.4rem;
+  font-weight: 600;
+  font-size: 0.975rem;
+}
+
+/* Mark required fields automatically */
+label:has(+ [required])::after,
+label:has(+ .select-with-swatch [required])::after {
+  content: " *";
+  color: var(--berry);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  color: var(--plum);
+  font: inherit;
+  line-height: 1.4;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+::placeholder {
+  color: #a8939f;
+}
+
+select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%23b0305c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+}
+
+textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+/* ---------- Color swatches (next to the color selects) ---------- */
+
+.select-with-swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.select-with-swatch select {
+  flex: 1;
+  min-width: 0;
+}
+
+.color-swatch {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1.5px solid #c9aab7;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 3px #fff;
+  transition: background-color 0.15s ease;
+}
+
+/* No color chosen yet: an empty dashed circle */
+.color-swatch:not([data-color]),
+.color-swatch[data-color=""] {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.color-swatch[data-color="red"]    { background-color: #d62839; }
+.color-swatch[data-color="orange"] { background-color: #f28c28; }
+.color-swatch[data-color="yellow"] { background-color: #f7d51d; }
+.color-swatch[data-color="green"]  { background-color: #3fa34d; }
+.color-swatch[data-color="blue"]   { background-color: #2f6fdb; }
+.color-swatch[data-color="purple"] { background-color: #7b3fb5; }
+.color-swatch[data-color="white"]  { background-color: #ffffff; }
+.color-swatch[data-color="cream"]  { background-color: #f6e8c3; }
+
+/* ---------- File upload (Design Reference) ---------- */
+
+/* Styled as a dashed "drop zone" with a raspberry pill button inside */
+input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: var(--blush);
+  border: 1.5px dashed #c9aab7;
+  border-radius: 10px;
+  color: var(--plum-soft);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="file"]::file-selector-button {
+  margin: 0 0.85rem 0 0;
+  padding: 0.5rem 1.1rem;
+  background: var(--berry);
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+input[type="file"]:hover {
+  background: #fff;
+}
+
+input[type="file"]:hover::file-selector-button {
+  background: var(--berry-dark);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: #c9aab7;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--berry);
+  box-shadow: 0 0 0 4px rgba(176, 48, 92, 0.18);
+}
+
+/* Only flag a field as invalid after the person has touched it.
+   This also catches the pickup date/time when the JS marks them too soon. */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--error);
+}
+
+input:user-invalid:focus,
+select:user-invalid:focus,
+textarea:user-invalid:focus {
+  box-shadow: 0 0 0 4px rgba(179, 38, 30, 0.15);
+}
+
+/* ---------- Side-by-side field pairs ---------- */
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1rem;
+}
+
+.form-group {
+  min-width: 0;
+}
+
+/* Stack the pairs again on narrow screens */
+@media (max-width: 35rem) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Live messages (written by app.js) ---------- */
+
+.decision-message {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Character counters for the cake message and design notes */
+#messageCounter,
+#notesCounter {
+  color: var(--plum-soft);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Design reference approval: plain note by default, berry highlight when a manager must approve */
+#referenceMessage {
+  color: var(--plum-soft);
+}
+
+#referenceMessage.needs-approval {
+  color: var(--berry-dark);
+  font-weight: 600;
+}
+
+/* Pickup slot feedback: green when valid, red when the JS rejects it.
+   The JS only sets text and custom validity, so the state comes from :invalid. */
+#pickupMessage {
+  margin-top: 1rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--pistachio);
+  border-radius: 10px;
+  color: var(--pistachio-dark);
+}
+
+#pickupMessage:empty {
+  display: none;
+}
+
+fieldset:has(#pickupDate:invalid, #pickupTime:invalid) #pickupMessage {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+/* Checkbox row */
+input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 1.5rem 0.6rem 0 0;
+  vertical-align: middle;
+  accent-color: var(--berry);
+}
+
+input[type="checkbox"] + label {
+  display: inline-block;
+  margin: 1.5rem 0 0;
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+/* ---------- Button ---------- */
+
+button {
+  display: block;
+  width: 100%;
+  margin-top: 2rem;
+  padding: 0.95rem 1.5rem;
+  background: var(--berry);
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: var(--berry-dark);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 3px;
+}
+
+@media (min-width: 40rem) {
+  button {
+    width: auto;
+    min-width: 13rem;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  padding: 1.75rem 1rem 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--plum-soft);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Small screens & motion ---------- */
+
+@media (max-width: 30rem) {
+  header {
+    padding: 2.5rem 1rem 2.25rem;
+  }
+
+  main > section:last-child {
+    padding: 1.25rem 1rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+/* ---------- Server response (written by app.js after submit) ---------- */
+
+#submitMessage {
+  margin-top: 1rem;
+  color: var(--pistachio-dark);
+}
+
+#submitMessage:empty {
+  display: none;
+}
+
+#submitMessage.is-error {
+  color: var(--error);
+}
