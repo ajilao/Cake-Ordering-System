@@ -14,6 +14,14 @@ This project combines frontend development with cloud-based backend technologies
 - **Form Validation:** Validate required information and enforce ordering rules.
 - **Order Processing:** Send order information to the backend API for validation and database storage.
 
+## 🎥 Project Demo
+
+Watch a short demonstration of the Cake Ordering System:
+
+[▶️ Watch the Project Demo](https://youtube.com/shorts/P749c7vIb6s?feature=share)
+
+The demo shows the order submission and order-status lookup workflows. The video is unlisted and can be viewed by anyone with the link.
+
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
